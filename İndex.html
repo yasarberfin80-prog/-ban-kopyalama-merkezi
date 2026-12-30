@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBAN Kopyalama Merkezi</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f4f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 85%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 5px 20px #0002;
+}
+h1 { color: #222; }
+.iban {
+  background: #f1f3f5;
+  padding: 15px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  margin: 20px 0;
+}
+button {
+  background: #202b45;
+  color: white;
+  border: 0;
+  padding: 15px 25px;
+  border-radius: 10px;
+  font-size: 17px;
+  width: 100%;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>IBAN Kopyalama Merkezi</h1>
+  <p>Hesap Sahibi: Yusuf Dündar</p>
+  <div class="iban" id="iban">IBAN_BURAYA</div>
+  <button onclick="kopyala()">IBAN'ı Kopyala</button>
+  <p id="mesaj"></p>
+</div>
+
+<script>
+function kopyala() {
+  navigator.clipboard.writeText(
+    document.getElementById("iban").innerText
+  ).then(() => {
+    document.getElementById("mesaj").innerText =
+      "IBAN kopyalandı!";
+  });
+}
+</script>
+</body>
+</html>
