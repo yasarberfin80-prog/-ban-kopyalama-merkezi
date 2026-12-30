@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -6,30 +7,33 @@
 <title>IBAN Kopyalama Merkezi</title>
 <style>
 body {
-  background:#eef1f6;
-  font-family:Arial;
-  text-align:center;
-  padding:40px 15px;
+  font-family: Arial, sans-serif;
+  background: #eef1f5;
+  text-align: center;
+  padding: 40px 15px;
 }
 .card {
-  background:white;
-  max-width:380px;
-  margin:auto;
-  padding:25px;
-  border-radius:20px;
+  background: white;
+  max-width: 450px;
+  margin: auto;
+  padding: 30px 20px;
+  border-radius: 20px;
 }
 .iban {
-  background:#eee;
-  padding:15px;
-  overflow-wrap:anywhere;
+  background: #eee;
+  padding: 18px 8px;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  margin: 20px 0;
 }
 button {
-  background:#202b45;
-  color:white;
-  padding:15px;
-  border:0;
-  border-radius:10px;
-  width:100%;
+  background: #202b45;
+  color: white;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  width: 100%;
+  font-size: 17px;
 }
 </style>
 </head>
@@ -37,8 +41,8 @@ button {
 <div class="card">
 <h1>IBAN Kopyalama Merkezi</h1>
 <p>Hesap Sahibi: Yusuf Dündar</p>
-<p class="iban" id="iban">TR70 0006 2000 6390 0006 8859 82</p>
-<button onclick="navigator.clipboard.writeText(document.getElementById('iban').innerText).then(()=>alert('IBAN kopyalandı'))">
+<div class="iban" id="iban">TR70 0006 2000 6390 0006 8859 82</div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('iban').innerText).then(()=>alert('IBAN kopyalandı!'))">
 IBAN'ı Kopyala
 </button>
 </div>
