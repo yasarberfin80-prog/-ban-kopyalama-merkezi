@@ -3,40 +3,14 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IBAN Merkezi</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f1f4f9;
-  text-align: center;
-  padding: 30px 15px;
-}
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 18px;
-  max-width: 400px;
-  margin: auto;
-  box-shadow: 0 4px 15px #0002;
-}
-h1 { color: #163b70; }
-.iban {
-  background: #eef3fa;
-  padding: 15px;
-  border-radius: 10px;
-  font-weight: bold;
-  overflow-wrap: anywhere;
-}
-button {
-  background: #1769d2;
-  color: white;
-  border: 0;
-  padding: 14px 22px;
-  border-radius: 10px;
-  font-size: 16px;
-  margin-top: 15px;
-}
+body{font-family:Arial;background:#eef2f7;text-align:center;padding:30px 15px}
+.card{background:white;padding:25px;border-radius:18px;max-width:400px;margin:auto}
+h1{color:#174b85}
+.iban{background:#edf2f8;padding:15px;border-radius:10px;overflow-wrap:anywhere;font-weight:bold}
+button{background:#1769d2;color:white;border:0;padding:15px;border-radius:10px;font-size:16px;margin-top:15px}
 </style>
 </head>
 <body>
@@ -46,21 +20,7 @@ button {
 <h3>Yusuf Dündar</h3>
 <p>IBAN Numaram</p>
 <div class="iban" id="iban">TR70 0006 2000 6390 0006 8859 82</div>
-<button onclick="kopyala()">IBAN'ı Kopyala</button>
-<p id="mesaj"></p>
+<button onclick="navigator.clipboard.writeText('TR700006200063900006885982').then(()=>alert('IBAN kopyalandı!'))">IBAN'ı Kopyala</button>
 </div>
-<script>
-function kopyala() {
-  navigator.clipboard.writeText(
-    "TR700006200063900006885982"
-  ).then(() => {
-    document.getElementById("mesaj").innerText =
-      "IBAN kopyalandı!";
-  }).catch(() => {
-    document.getElementById("mesaj").innerText =
-      "Kopyalama başarısız. IBAN'ı seçerek kopyalayabilirsin.";
-  });
-}
-</script>
 </body>
 </html>
