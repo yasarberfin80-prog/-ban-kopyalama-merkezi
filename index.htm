@@ -1,9 +1,91 @@
 
-<div class="iban-kart">
-  <h2>💳 IBAN İLE ÖDEME</h2>
-  <p>Alıcı: Ahmet Kaysı</p>
-  <p>TR080003200000000124699970</p>
-  <button onclick="navigator.clipboard.writeText('TR080003200000000124699970')">
-    IBAN'I KOPYALA
-  </button>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBAN ile Ödeme</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;display:flex;align-items:center;
+justify-content:center;padding:20px;
+background:#101b15;font-family:Arial,sans-serif;color:white
+}
+.card{
+width:100%;max-width:420px;padding:28px 22px;
+border-radius:25px;text-align:center;
+background:linear-gradient(145deg,#183b29,#10251b);
+border:1px solid #d6b45b;
+box-shadow:0 15px 40px #0006
+}
+.icon{font-size:48px}
+h1{color:#f0d17b;font-size:25px}
+.desc{color:#d7e4d9;font-size:14px}
+.info{
+margin:25px 0;padding:20px 12px;
+background:#ffffff10;border:1px solid #b89a4d;
+border-radius:15px
+}
+.label{color:#e8c76e;font-size:12px;letter-spacing:2px}
+.name{font-size:21px;margin:10px 0 22px}
+.iban{
+font-size:16px;font-weight:bold;line-height:1.8;
+overflow-wrap:anywhere;letter-spacing:1px
+}
+button{
+width:100%;padding:17px;border:0;border-radius:12px;
+background:#e8c76e;color:#17271b;
+font-weight:bold;font-size:16px;cursor:pointer
+}
+#message{color:#f0d17b;font-size:14px;min-height:20px}
+footer{font-size:12px;color:#d4c99e;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="icon">💳</div>
+<h1>IBAN İLE ÖDEME</h1>
+<p class="desc">Kolay ve hızlı ödeme bilgileri</p>
+
+<div class="info">
+<div class="label">HESAP SAHİBİ</div>
+<div class="name">Ahmet Kaysı</div>
+
+<div class="label">IBAN NUMARASI</div>
+<div class="iban" id="iban">
+TR080003200000000124699970
 </div>
+</div>
+
+<button onclick="copyIBAN()">📋 IBAN'I KOPYALA</button>
+<p id="message"></p>
+
+<footer>ACEM AKGÖL DÖNER & İSKENDER</footer>
+</div>
+
+<script>
+function copyIBAN(){
+const iban="TR080003200000000124699970";
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(iban).then(()=>{
+document.getElementById("message").textContent="✓ IBAN KOPYALANDI";
+}).catch(()=>fallback(iban));
+}else{fallback(iban);}
+}
+function fallback(text){
+const input=document.createElement("textarea");
+input.value=text;
+document.body.appendChild(input);
+input.select();
+try{
+document.execCommand("copy");
+document.getElementById("message").textContent="✓ IBAN KOPYALANDI";
+}catch(e){
+document.getElementById("message").textContent="IBAN: "+text;
+}
+input.remove();
+}
+</script>
+</body>
+</html>
